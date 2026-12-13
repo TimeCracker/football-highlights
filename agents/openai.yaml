@@ -1,0 +1,13 @@
+interface:
+  display_name: 足球集锦解说
+  short_description: 用真实比赛镜头、中文体育男声和节奏配乐制作高清足球解说视频
+  default_prompt: 用 $football-highlights 按皇马对阿森纳的成片风格，剪一条这场比赛的中文解说视频。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
