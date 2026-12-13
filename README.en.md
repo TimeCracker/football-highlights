@@ -6,7 +6,16 @@
 
 Turn real match footage into a 90–120 second highlight reel with Mandarin commentary, white captions with yellow emphasis, slow-motion replays and crowd audio. The default export is a landscape MP4 at 1920 × 1080 and 25 fps.
 
-**Codex CLI, Claude Code and OpenCode share one skill.** Your model selects shots and writes the commentary. Python and FFmpeg render the edit from a JSON timeline. If you already have a timeline, you can [render it directly](#render-a-timeline) without a model.
+## Overview
+
+| Topic | What to expect |
+|---|---|
+| Toolchain | Python reads the JSON timeline. FFmpeg cuts, mixes and encodes the reel, libass renders captions and ffprobe checks the streams. Use Edge TTS for narration or supply local recordings. |
+| Workflow | Verify the match report and footage → inspect frames and select shots → sequence the play and replays → time commentary and captions to the action → mix voice, crowd and music → export and review. |
+| Supported platforms | Codex CLI, Claude Code and OpenCode can all load the same skill. Discovery was tested in all three clients. The setup guide covers macOS, Ubuntu, Debian and WSL2. |
+| Model requirements | For automatic shot selection, the model must be able to interpret frames and the client must be able to manage files and run commands. A text-only model can write commentary from annotated timestamps. With a complete timeline and media, you can [render directly](#render-a-timeline) without a model. |
+| Runtime requirements | Python 3.11+, Git, FFmpeg with libass, ffprobe, Noto Sans CJK SC and the [Python packages](scripts/requirements.txt). A CPU is sufficient for rendering. Edge TTS needs internet access. |
+| What determines quality | Source resolution and camera angles determine whether viewers can follow a run. Keep the final pass so they can see how the goal developed. Time the voice and captions to the decisive touch, then let the crowd carry the celebration. |
 
 [Examples](#examples) · [Install](#install) · [First edit](#make-your-first-edit) · [Workflow](#how-to-get-a-good-cut) · [Render](#render-a-timeline) · [Change the music](#change-only-the-music) · [Troubleshooting](#troubleshooting)
 
