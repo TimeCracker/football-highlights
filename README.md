@@ -1,20 +1,24 @@
 ![Football Highlights · 足球集锦解说](assets/banner.jpg)
 
+**简体中文** · [English](README.en.md)
+
 # 足球集锦解说
 
 用一场比赛的实拍镜头，剪一条带中文体育解说、黄白字幕、慢放和看台声的 MP4。**Codex CLI、Claude Code 和 OpenCode 共用同一份 Skill**。模型负责选镜头和写解说，Python 与 FFmpeg 按时间线渲染。默认横屏 1080p、25 fps，约 90–120 秒。
 
-[安装](#安装) · [开始使用](#开始使用) · [手动渲染](#手动渲染) · [只换音乐](#只换音乐) · [故障排查](#故障排查)
+[成片示例](#成片示例) · [安装](#安装) · [开始使用](#开始使用) · [剪辑流程](#剪辑流程) · [手动渲染](#手动渲染) · [只换音乐](#只换音乐) · [故障排查](#故障排查)
 
 ## 成片示例
 
-| 皇马 4–2 阿森纳 | 利雅得胜利 2–1 利雅得青年 |
+点击比赛标题可下载完整 MP4。访问私有仓库时，请先登录有权限的 GitHub 账号。
+
+| [皇马 4–2 阿森纳](https://github.com/TimeCracker/football-highlights/releases/download/v1.0.0/real-madrid-arsenal-we-are-electric.mp4) | [利雅得胜利 2–1 利雅得青年](https://github.com/TimeCracker/football-highlights/releases/download/v1.0.0/al-nassr-al-shabab-cr7.mp4) |
 |:---|:---|
 | ![姆巴佩追球，画面下方为黄白解说字幕](examples/real-madrid-arsenal.jpg) | ![C 罗扳平后跑向场边庆祝](examples/al-nassr-al-shabab.jpg) |
 | **01:49.72** · 《We Are Electric》终版 | **01:54.20** · C 罗一传一射 |
 | 27 段实拍串起上半场六球，回放标记卡马文加的前插。 | 从本托扑救保留到 C 罗扳平，切到另一机位慢放跑位，再从门后看制胜球。 |
 
-两条示例采用普通话体育男声和 Flying Steps 的《We Are Electric》。仓库保留[皇马一场的完整时间线](references/benchmark.json)和 36 句合成配音，便于调参对比。新比赛需要自己的镜头和解说稿。
+两条示例采用普通话体育男声和 Flying Steps 的《We Are Electric》。仓库保留[皇马一场的完整时间线](references/benchmark.json)和 [36 句合成配音](assets/voice-v1)，便于调参对比。下载后可用 [SHA-256 清单](examples/SHA256SUMS)核对两条成片。新比赛需要自己的镜头和解说稿。
 
 ## 安装
 
@@ -103,6 +107,13 @@ $football-highlights 用当前目录里的 match.mp4、crowd.wav 和 music.mp3 �
 - **声音**　默认用 Edge TTS 的 `zh-CN-YunjianNeural`。在线合成会把新句子的文本和语音参数发给服务。完全离线渲染可给每句填 `wav`，或提供等长干声 `narration`，同时在本地准备画面和音乐。
 - **模型**　渲染脚本无需 OpenAI API Key。客户端自行配置模型和凭据。模型不支持看图时，提供核准的片段起止秒数、关键动作和球员位置。
 - **配乐**　默认风格用《We Are Electric》。换歌时重新找重拍，不沿用其他录音的时间点。使用或发布前请确认比赛画面、音乐及录音的使用权限。
+
+## 剪辑流程
+
+1. **核实比赛。** 对照战报确认场次、进球者和分钟数。先看抽帧图，再逐帧核对关键触球。比赛计时、素材时间和成片时间要分开记录。
+2. **保留进球过程。** 开头用 3–6 秒留个悬念，再回到进攻发起时。正放保留最后一传、射门和结果。慢放只讲一个细节，比如谁的跑位带走了防守人。
+3. **对着画面写解说。** 让动作和口播同步，进球后给欢呼声留出时间。用成对的星号标出字幕重点，字幕避开足球，跟踪标签只标已核实的球员。
+4. **复看片段。** 检查开头、每个进球、慢放和结尾。重点看字幕是否抢拍、标签是否漂移，再听人名发音和单声道下的解说清晰度。脚本会检查音画时长、响度和真峰值。
 
 ## 手动渲染
 
