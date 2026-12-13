@@ -11,13 +11,13 @@ Turn real match footage into a 90–120 second highlight reel with Mandarin comm
 | Topic | What to expect |
 |---|---|
 | Toolchain | Python reads the JSON timeline. FFmpeg cuts, mixes and encodes the reel, libass renders captions and ffprobe checks the streams. Use Edge TTS for narration or supply local recordings. |
-| Workflow | Verify the match report and footage → inspect frames and select shots → sequence the play and replays → time commentary and captions to the action → mix voice, crowd and music → export and review. |
+| [Workflow](#workflow) | Verify the match report and footage → inspect frames and select shots → sequence the play and replays → time commentary and captions to the action → mix voice, crowd and music → export and review. |
 | Supported platforms | Codex CLI, Claude Code and OpenCode can all load the same skill. Discovery was tested in all three clients. The setup guide covers macOS, Ubuntu, Debian and WSL2. |
 | Model requirements | For automatic shot selection, the model must be able to interpret frames and the client must be able to manage files and run commands. A text-only model can write commentary from annotated timestamps. With a complete timeline and media, you can [render directly](#render-a-timeline) without a model. |
 | Runtime requirements | Python 3.11+, Git, FFmpeg with libass, ffprobe, Noto Sans CJK SC and the [Python packages](scripts/requirements.txt). A CPU is sufficient for rendering. Edge TTS needs internet access. |
 | What determines quality | Source resolution and camera angles determine whether viewers can follow a run. Keep the final pass so they can see how the goal developed. Time the voice and captions to the decisive touch, then let the crowd carry the celebration. |
 
-[Examples](#examples) · [Install](#install) · [First edit](#make-your-first-edit) · [Workflow](#how-to-get-a-good-cut) · [Render](#render-a-timeline) · [Change the music](#change-only-the-music) · [Troubleshooting](#troubleshooting)
+[Examples](#examples) · [Workflow](#workflow) · [Install](#install) · [First edit](#make-your-first-edit) · [Editing tips](#how-to-get-a-good-cut) · [Render](#render-a-timeline) · [Change the music](#change-only-the-music) · [Troubleshooting](#troubleshooting)
 
 ## Examples
 
@@ -30,6 +30,24 @@ Download the full MP4s from the match titles below. For a private repository, si
 | The edit covers six first-half goals in 27 shots. A replay tracks Camavinga’s run into the box. | Follow the counter from Bento’s save to Ronaldo’s equaliser. A second angle shows the run in slow motion, then a view from behind the goal shows the winner. |
 
 Both edits use a male Mandarin sports voice and “We Are Electric” by Flying Steps. The repository includes the [Real Madrid timeline](references/benchmark.json), its [36 synthesised voice clips](assets/voice-v1) and [SHA-256 checksums for the two downloads](examples/SHA256SUMS). Use the timeline to compare edits. For a new match, select the footage and write the commentary afresh.
+
+## Workflow
+
+```mermaid
+flowchart TD
+    A[Find match reports and footage] --> B[Extract and review frames]
+    B --> C[Plan the edit timeline]
+    C --> D[Write the commentary]
+    C --> E[Trim clips and add slow motion]
+    D --> F[Generate narration line by line]
+    D --> G[Create timed captions]
+    H[Music and stadium audio] --> I[Align beats and mix audio]
+    F --> I
+    E --> J[Combine tracks with FFmpeg]
+    G --> J
+    I --> J
+    J --> K[Check and deliver the final cut]
+```
 
 ## Install
 
